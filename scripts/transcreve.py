@@ -4,25 +4,27 @@ ou faster_whisper (Windows/Linux). Neste Mac: ~/Developer/whisper-venv/bin/pytho
 Uso:
   transcreve.py                 -> transcreve o VIDEO do projeto: verify/whisper.json e verify/palavras.txt (palavras numeradas)
   transcreve.py --compara F.mp4 -> transcreve o video final e compara palavra a palavra com o original (revisao obrigatoria)"""
-import json, os, re, sys, subprocess, tempfile, unicodedata, difflib
+import json, os, re, sys, subprocess, unicodedata, difflib
+import numpy as np
 SRCDIR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, SRCDIR)
 E = os.path.dirname(SRCDIR); BASE = os.path.dirname(E)
 
 def whisper(path, palavras=True):
-    wav = tempfile.mktemp(suffix='.wav')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vn', '-ac', '1', '-ar', '16000', wav], check=True)
+    # O som vai pro Whisper como array (ffmpeg -> float32, 16 kHz, mono), nao como arquivo: o faster-whisper 1.2.1
+    # nao abre arquivo com o PyAV 19 ("TypeError: open() got an unexpected keyword argument 'metadata_errors'").
+    som = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                                       capture_output=True, check=True).stdout, np.float32).copy()
     try:
         import mlx_whisper as mw
-        r = mw.transcribe(wav, language='pt', path_or_hf_repo='mlx-community/whisper-large-v3-mlx', word_timestamps=palavras, condition_on_previous_text=False)
+        r = mw.transcribe(som, language='pt', path_or_hf_repo='mlx-community/whisper-large-v3-mlx', word_timestamps=palavras, condition_on_previous_text=False)
     except ImportError:
         from faster_whisper import WhisperModel
         m = WhisperModel('large-v3', compute_type='int8')
-        segs, _ = m.transcribe(wav, language='pt', word_timestamps=palavras, condition_on_previous_text=False)
+        segs, _ = m.transcribe(som, language='pt', word_timestamps=palavras, condition_on_previous_text=False)
         r = dict(text='', segments=[])
         for s in segs:
             r['segments'].append(dict(start=s.start, end=s.end, text=s.text, words=[dict(word=w.word, start=w.start, end=w.end) for w in (s.words or [])]))
             r['text'] += s.text
-    os.remove(wav)
     return r
 def norm(s):
     return [re.sub(r'[^a-z0-9]', '', ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(c) != 'Mn')) for w in s.split()]

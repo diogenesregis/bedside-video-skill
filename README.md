@@ -33,14 +33,15 @@ Se a pasta já existir, entre nela e rode `git pull`.
 - ffmpeg e ffprobe no PATH, com o filtro `zscale`: o motor usa ele pra converter o HDR do iPhone (no Windows, o build "full" do gyan.dev tem).
 - Um Python 3 com numpy e Pillow: monta, áudio, trechos e revisão.
 - Pra transcrever: mlx-whisper (Mac com chip Apple) ou faster-whisper (Windows e Linux).
+- No Windows, tudo de uma vez: `python -m pip install numpy pillow faster-whisper keyring`.
 
-**3. Chave do Magnific (opcional).** Os três sons da edição já vêm em `assets/sfx`, então dá pra editar sem chave. Só o `banco.py` usa, pra buscar som novo no banco grátis, e ele lê a chave do Keychain do Mac. Se faltar, peça ao usuário pra rodar ele mesmo no Terminal `security add-generic-password -s magnific-api-key -a "$USER" -w` e colar a chave quando pedir. Nunca peça a chave no chat nem grave em arquivo. No Windows o `banco.py` não funciona como está.
+**3. Chave do Magnific (opcional).** Os três sons da edição já vêm em `assets/sfx`, então dá pra editar sem chave. Só o `banco.py` usa, pra buscar som novo no banco grátis, e ele lê a chave do cofre do sistema. Se faltar, peça ao usuário pra rodar ele mesmo, uma vez, `python -m keyring set magnific-api-key bedside` (no Windows ela fica no Gerenciador de Credenciais; no Mac também serve `security add-generic-password -s magnific-api-key -a "$USER" -w`) e colar a chave quando pedir. Nunca peça a chave no chat nem grave em arquivo.
 
-**4. Avise** que a skill só aparece numa conversa nova do Claude Code.
+**4. Termine com TUDO PRONTO.** Se a skill foi instalada agora, avise que ela aparece na próxima conversa do Claude Code. Se foi só atualizada, vale na hora, no mesmo chat.
 
 ## Atualizar
 
-Rode `git pull` dentro de `~/.claude/skills/bedside-video`.
+Rode `git pull` dentro de `~/.claude/skills/bedside-video` e refaça o passo 2 (o `pip install` não estraga o que já está instalado). No fim, TUDO PRONTO.
 
 ## O que tem aqui
 

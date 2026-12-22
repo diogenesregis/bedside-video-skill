@@ -15,7 +15,7 @@ Neste Mac, dois Pythons:
 - `PY=~/.claude/skills/video-use/.venv/bin/python` (numpy + Pillow): monta, áudio, trechos e revisão;
 - `WH=~/Developer/whisper-venv/bin/python` (mlx_whisper): transcrição.
 
-No Windows, um Python com numpy, Pillow e faster-whisper serve pra tudo.
+No Windows, um Python com numpy, Pillow e faster-whisper serve pra tudo (e keyring, se for usar o `banco.py`).
 
 **0. Entender o pedido e propor o plano.**
 - Leia o card ou a mensagem: o que é o vídeo (anúncio ou Reels), o evento, a data, o link.
@@ -77,7 +77,7 @@ Identidade, medidas e histórico: `references/identidade.md` e `references/histo
 
 ## Arquivos
 
-- `scripts/`: `projeto_novo.py`, `modelo_projeto.py` (o anúncio aprovado como exemplo), `transcreve.py`, `trechos_fala.py`, `monta.py`, `audio.py`, `revisa.py`, `banco.py` (banco grátis do Magnific, chave no Keychain).
+- `scripts/`: `projeto_novo.py`, `modelo_projeto.py` (o anúncio aprovado como exemplo), `transcreve.py`, `trechos_fala.py`, `monta.py`, `audio.py`, `revisa.py`, `banco.py` (banco grátis do Magnific; chave no Keychain do Mac ou no Gerenciador de Credenciais do Windows).
 - `assets/`: Montserrat ExtraBold e Medium (OFL). Sons do banco grátis do Magnific: 3087 clique, 3211 swoosh e o bipe de monitor das pílulas.
 - `references/identidade.md`: paleta, fontes, posições, cartela, letreiros.
 - `references/revisao.md`: a revisão passo a passo.
